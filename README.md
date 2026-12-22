@@ -119,5 +119,9 @@ Explore my portfolio, selected projects, and repository traffic dashboard.
 </p>
 
 <p align="center">
-  <sub>Last 90 days of GitHub activity · Updated automatically every 6 hours · <a href="https://github.com/hanzlabaig-dev/gh-trading-terminal">Powered by gh-trading-terminal</a></sub>
+  <sub>90-day contribution chart · Longest streak computed from 730 days · 26-week heatmap · 6-month totals · Auto-refreshed every 6 hours · <a href="https://github.com/hanzlabaig-dev/gh-trading-terminal">Powered by gh-trading-terminal</a></sub>
+</p>
+
+<p align="center">
+  <sub>The Developer Index and candlesticks are visualizations derived from daily GitHub contributions, not financial prices. Monthly totals cover calendar months; the current month is incomplete. Source dates use UTC. <a href="assets/terminal-data.json">See the underlying contribution counts and calculation periods</a>. Private contributions appear only if permitted by GitHub visibility settings and the workflow token.</sub>
 </p>
