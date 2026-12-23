@@ -81,3 +81,14 @@ test('missing date cannot be silently counted as zero',()=>{
   d.splice(12,1);
   assert.throws(()=>assertContinuous(d,d[0].date,d.at(-1).date),/Missing/);
 });
+
+const {reconcileOwnerCalendar,OWNER_CALENDAR_AUDIT}=require('./profile-calendar.cjs');
+test('verified owner date pairs reconcile without changing totals or silently overwriting changed data',()=>{
+ const raw=OWNER_CALENDAR_AUDIT.flat().map(x=>({date:x.date,count:x.publicCount}));
+ const fixed=reconcileOwnerCalendar(raw);
+ assert.deepEqual(fixed.days,OWNER_CALENDAR_AUDIT.flat().map(x=>({date:x.date,count:x.ownerCount})));
+ assert.equal(raw.reduce((a,x)=>a+x.count,0),fixed.days.reduce((a,x)=>a+x.count,0));
+ assert.equal(reconcileOwnerCalendar(fixed.days).corrections.length,0);
+ raw[0].count++;
+ assert.throws(()=>reconcileOwnerCalendar(raw),/recheck signed-in profile/);
+});

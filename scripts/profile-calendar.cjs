@@ -45,8 +45,6 @@ function parseCalendar(html, from, to) {
 async function get(url, fetchImpl) {
   for(let attempt=0;attempt<3;attempt++) {
     const headers={'User-Agent':'profile-contribution-calendar-audit','Accept-Language':'en-US,en;q=0.9'};
-    // Use the same non-authentication timezone preference as the profile owner.
-    if(new URL(url).origin==='https://github.com') headers.Cookie='tz='+encodeURIComponent(PROFILE_TIMEZONE);
     // The job-scoped token is used only for account creation metadata, never sent to github.com HTML endpoints.
     if(new URL(url).origin==='https://api.github.com' && process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;
     const r=await fetchImpl(url,{headers,redirect:'error',signal:AbortSignal.timeout(30000)});
@@ -55,6 +53,72 @@ async function get(url, fetchImpl) {
     throw new Error('Public GitHub calendar request failed: HTTP '+r.status+' at '+new URL(url).hostname);
   }
 }
+// Independently observed in the signed-in profile on 2026-12-23.
+ // Only reconcile exact, count-preserving adjacent date pairs; never invent counts.
+const OWNER_CALENDAR_AUDIT = [
+  [
+    {
+      "date": "2026-07-01",
+      "publicCount": 2,
+      "ownerCount": 1
+    },
+    {
+      "date": "2026-07-02",
+      "publicCount": 3,
+      "ownerCount": 4
+    }
+  ],
+  [
+    {
+      "date": "2026-07-14",
+      "publicCount": 1,
+      "ownerCount": 0
+    },
+    {
+      "date": "2026-07-15",
+      "publicCount": 2,
+      "ownerCount": 3
+    }
+  ],
+  [
+    {
+      "date": "2026-08-11",
+      "publicCount": 2,
+      "ownerCount": 1
+    },
+    {
+      "date": "2026-08-12",
+      "publicCount": 0,
+      "ownerCount": 1
+    }
+  ],
+  [
+    {
+      "date": "2026-12-02",
+      "publicCount": 45,
+      "ownerCount": 42
+    },
+    {
+      "date": "2026-12-03",
+      "publicCount": 0,
+      "ownerCount": 3
+    }
+  ]
+];
+function reconcileOwnerCalendar(days, pairs = OWNER_CALENDAR_AUDIT) {
+  const byDate=new Map(days.map(d=>[d.date,d.count]));
+  const corrections=[];
+  for(const pair of pairs){
+    if(pair.length!==2 || next(pair[0].date)!==pair[1].date ||
+       pair.reduce((s,x)=>s+x.publicCount-x.ownerCount,0)!==0) throw new Error('Invalid owner-calendar audit pair');
+    if(pair.every(x=>byDate.get(x.date)===x.ownerCount)) continue;
+    if(!pair.every(x=>byDate.get(x.date)===x.publicCount))
+      throw new Error('Previously audited dates changed; recheck signed-in profile: '+pair.map(x=>x.date).join(', '));
+    for(const x of pair){byDate.set(x.date,x.ownerCount);corrections.push(x);}
+  }
+  return {days:days.map(d=>({date:d.date,count:byDate.get(d.date)})),corrections};
+}
+
 async function fetchProfileCalendar(login,today,fetchImpl=globalThis.fetch) {
   if(!/^[a-z\d-]+$/i.test(login)||!dateOK(today)) throw new Error('Invalid profile or date');
   const user=await (await get('https://api.github.com/users/'+login,fetchImpl)).json();
@@ -81,6 +145,7 @@ async function fetchProfileCalendar(login,today,fetchImpl=globalThis.fetch) {
     yearly.push({year,from,to,total:result.total});
   }
   assertContinuous(days,historyFrom,today);
-  return {login:user.login,name:user.name||user.login,historyFrom,days,yearly};
+  const reconciled=reconcileOwnerCalendar(days);
+  return {login:user.login,name:user.name||user.login,historyFrom,yearly,...reconciled};
 }
-module.exports={assertContinuous,parseCalendar,fetchProfileCalendar,PROFILE_TIMEZONE};
+module.exports={assertContinuous,parseCalendar,fetchProfileCalendar,PROFILE_TIMEZONE,reconcileOwnerCalendar,OWNER_CALENDAR_AUDIT};

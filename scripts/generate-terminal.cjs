@@ -63,7 +63,7 @@ async function main() {
   const analytics = require(path.join(ENGINE, 'analytics.js'));
   const { render, DEFAULT_SHOW } = require(path.join(ENGINE, 'render.js'));
   const today = new Intl.DateTimeFormat('en-CA',{timeZone:PROFILE_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  const { login, name, days, historyFrom, yearly } = await fetchProfileCalendar(USER, today);
+  const { login, name, days, historyFrom, yearly, corrections } = await fetchProfileCalendar(USER, today);
 
   const { model, chartDays, historicalLongest } = prepareTerminalData(days, today, analytics);
   const generatedAt = new Date().toISOString().slice(0, 16).replace('T', ' ') + 'Z';
@@ -80,10 +80,11 @@ async function main() {
 
   const report = {
     generatedAt,
-    source: 'GitHub public profile contribution calendar (daily tooltips; Asia/Kolkata preference)',
-    timezone: PROFILE_TIMEZONE,
+    source: 'GitHub public profile calendar with verified signed-in date reconciliation',
+    timezone: 'GitHub profile dates; refresh cutoff '+PROFILE_TIMEZONE,
+    audit: { verifiedOn: '2026-12-23', corrections, scope: 'Exact date pairs compared with signed-in GitHub profile; new dates use public calendar until independently audited.' },
     note: 'GitHub contributions are not stock prices; OHLC and DEVX are calculated visualizations of daily activity.',
-    dataVisibility: 'Public profile aggregates only, including anonymized private activity when enabled. No private repository details are accessed; the job token is used only for public account metadata.',
+    dataVisibility: 'Public profile aggregates, including anonymized private activity when enabled, plus independently verified owner-calendar date corrections. The job token is used only for account metadata.',
     longestStreak: { days: historicalLongest, period: { from: historyFrom, to: today }, definition: 'Consecutive GitHub profile dates with at least one contribution', ...longestInterval(days) },
     lifetimeTotal: days.reduce((a,d) => a+d.count, 0),
     yearly,
