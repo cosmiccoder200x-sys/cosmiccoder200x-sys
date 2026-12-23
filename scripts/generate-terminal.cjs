@@ -59,6 +59,8 @@ function clarifyLabels(svg) {
     .replaceAll('SHARPE ', 'MEAN/SD ');
 }
 
+function renderStreakCard(report) {const values=[report.lifetimeTotal,report.chart.currentStreak,report.longestStreak.days];const labels=["Total Contributions","Current Streak","Longest Streak"];const dates=[report.longestStreak.period.from+" to "+report.chart.to,"Through "+report.chart.to,report.longestStreak.start+" to "+report.longestStreak.end];return '<svg xmlns="http://www.w3.org/2000/svg" width="780" height="170" viewBox="0 0 780 170"><rect width="780" height="170" rx="12" fill="#1a1b27"/><path d="M260 25V145 M520 25V145" stroke="#414868"/>'+values.map((v,i)=>'<g text-anchor="middle" font-family="Arial,sans-serif" transform="translate('+(130+i*260)+',0)"><text y="62" font-size="32" font-weight="bold" fill="#7aa2f7">'+v+'</text><text y="91" font-size="16" fill="#c0caf5">'+labels[i]+'</text><text y="117" font-size="12" fill="#a9b1d6">'+dates[i]+'</text></g>').join("")+"</svg>";}
+
 async function main() {
   const analytics = require(path.join(ENGINE, 'analytics.js'));
   const { render, DEFAULT_SHOW } = require(path.join(ENGINE, 'render.js'));
@@ -115,6 +117,7 @@ async function main() {
     throw new Error('Chart total and underlying daily contribution counts disagree');
   }
   fs.writeFileSync(path.join(outputDir, 'terminal-data.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(outputDir, 'streak.svg'), renderStreakCard(report));
   console.log(JSON.stringify({ generatedAt, chartTotal: actualTotal, activeDays: report.chart.activeDays, historicalLongest, latestDate: today }));
 }
 
