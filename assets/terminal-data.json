@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23 03:44Z",
-  "source": "GitHub public profile contribution calendar (daily tooltips)",
-  "timezone": "GitHub profile dates; UTC refresh cutoff",
+  "generatedAt": "2026-12-23 03:45Z",
+  "source": "GitHub public profile contribution calendar (daily tooltips; Asia/Kolkata preference)",
+  "timezone": "Asia/Kolkata",
   "note": "GitHub contributions are not stock prices; OHLC and DEVX are calculated visualizations of daily activity.",
   "dataVisibility": "Public profile aggregates only, including anonymized private activity when enabled. No private repository details are accessed; the job token is used only for public account metadata.",
   "longestStreak": {
@@ -14,7 +14,7 @@
     "start": "2026-11-22",
     "end": "2026-12-02"
   },
-  "lifetimeTotal": 1014,
+  "lifetimeTotal": 1015,
   "yearly": [
     {
       "year": 2025,
@@ -26,7 +26,7 @@
       "year": 2026,
       "from": "2026-01-01",
       "to": "2026-12-23",
-      "total": 1011
+      "total": 1012
     }
   ],
   "history": [
@@ -2916,7 +2916,7 @@
     },
     {
       "date": "2026-12-23",
-      "count": 2
+      "count": 3
     }
   ],
   "weekly": [
@@ -2977,7 +2977,7 @@
     },
     {
       "start": "2026-12-21",
-      "total": 49,
+      "total": 50,
       "partial": true
     }
   ],
@@ -3920,7 +3920,7 @@
       },
       {
         "date": "2026-12-23",
-        "count": 2,
+        "count": 3,
         "level": 2
       },
       null,
@@ -3931,12 +3931,12 @@
   ],
   "indicators": {
     "stats": {
-      "total": 791,
-      "avg": 8.78888888888889,
+      "total": 792,
+      "avg": 8.8,
       "activeDays": 50,
       "activeRatio": 0.5555555555555556,
-      "sigma": 23.332616391101983,
-      "sharpe": 0.37667824051830634,
+      "sigma": 23.32961875194516,
+      "sharpe": 0.37720290646696836,
       "maxDD": 0.5968253968253968,
       "currentStreak": 4,
       "longestStreak": 11,
@@ -4037,15 +4037,15 @@
         586,
         598,
         625,
-        639
+        640
       ],
-      "last": 639,
+      "last": 640,
       "prev": 625,
       "hi": 723,
       "lo": 127,
-      "avg": 418.1222222222222,
-      "chg": 14,
-      "pct": 2.2399999999999998
+      "avg": 418.1333333333333,
+      "chg": 15,
+      "pct": 2.4
     },
     "candles": [
       {
@@ -4940,11 +4940,11 @@
       },
       {
         "date": "2026-12-23",
-        "count": 2,
+        "count": 3,
         "o": 24.403954379909038,
-        "c": 13.201977189954519,
+        "c": 13.701977189954519,
         "h": 44,
-        "l": 2,
+        "l": 3,
         "up": false,
         "partial": true
       }
@@ -5039,7 +5039,7 @@
       17.39278262389062,
       16.39639131194531,
       15.873195655972655,
-      15.661597827986327
+      15.686597827986327
     ],
     "bandUpper": [
       8.733747957623928,
@@ -5131,7 +5131,7 @@
       58.14946521722446,
       57.36013154091842,
       56.14127489397576,
-      55.939122725800885
+      55.958605324092915
     ],
     "bandLower": [
       0,
@@ -5230,10 +5230,10 @@
     "from": "2026-09-25",
     "to": "2026-12-23",
     "days": 90,
-    "totalContributions": 791,
+    "totalContributions": 792,
     "activeDays": 50,
     "currentStreak": 4,
-    "averagePerDay": 8.79,
+    "averagePerDay": 8.8,
     "bestDay": {
       "date": "2026-12-13",
       "count": 178
@@ -5597,7 +5597,7 @@
       },
       {
         "date": "2026-12-23",
-        "count": 2
+        "count": 3
       }
     ]
   },
@@ -5634,7 +5634,7 @@
     },
     {
       "month": "2026-12",
-      "contributions": 397,
+      "contributions": 398,
       "incomplete": true,
       "percentVsPreviousCompletedMonth": null
     }
