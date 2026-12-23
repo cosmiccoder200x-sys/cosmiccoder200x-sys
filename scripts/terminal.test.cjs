@@ -36,10 +36,48 @@ test('unfinished month does not receive misleading month-over-month percent', ()
 });
 
 test('label fixes keep period definitions explicit', () => {
-  assert.equal(clarifyLabels('>LONGEST</text> >TOTAL</text> >LIVE</text>'), '>LONGEST 730D</text> >TOTAL 90D</text> >AUTO</text>');
+  assert.equal(clarifyLabels('>LONGEST</text> >TOTAL</text> >LIVE</text>'), '>LONGEST ALL</text> >TOTAL 90D</text> >AUTO</text>');
 });
 
 test('rejects incomplete chart history', () => {
   const days = makeDays(20);
   assert.throws(() => prepareTerminalData(days, days.at(-1).date, analytics), /Incomplete 90-day/);
+});
+
+const { parseCalendar, assertContinuous } = require('./profile-calendar.cjs');
+const { longestInterval } = require('./generate-terminal.cjs');
+function markup(days, total = days.reduce((a,d)=>a+d.count,0)) {
+  return '<h2>'+total+' contributions in 2026</h2>'+days.map((d,i)=>
+    '<td class="ContributionCalendar-day" id="contribution-day-'+i+'" data-date="'+d.date+'" data-level="'+(d.count?1:0)+'"></td>'+
+    '<tool-tip for="contribution-day-'+i+'">'+(d.count||'No')+' contributions on December 3rd.</tool-tip>').join('');
+}
+test('profile calendar preserves explicit zero and positive counts', () => {
+  const d=[{date:'2026-12-02',count:42},{date:'2026-12-03',count:3},{date:'2026-12-04',count:0}];
+  assert.deepEqual(parseCalendar(markup(d),d[0].date,d.at(-1).date).days,d);
+  assert.throws(()=>parseCalendar(markup(d,44),d[0].date,d.at(-1).date),/does not match/);
+  assert.throws(()=>parseCalendar(markup([d[0],d[2]]),d[0].date,d.at(-1).date),/Missing/);
+  assert.throws(()=>parseCalendar(markup([d[0],d[0],d[1],d[2]]),d[0].date,d.at(-1).date),/duplicate/);
+  assert.throws(()=>parseCalendar(markup(d).replace('3 contributions','unknown'),d[0].date,d.at(-1).date),/unrecognized/);
+});
+test('official November–December dates form an 18-day streak, not 11', () => {
+  const d=makeDays(19,'2026-11-22');
+  for(let i=0;i<18;i++)d[i].count=1;
+  assert.equal(longestRun(d),18);
+  assert.deepEqual(longestInterval(d),{start:'2026-11-22',end:'2026-12-09'});
+});
+test('current partial day does not reset streak; weekly and monthly totals match dates',()=>{
+  const d=makeDays(365,'2026-01-01');
+  for(const x of d)x.count=1;
+  d.at(-1).count=0;
+  const {model}=prepareTerminalData(d,d.at(-1).date,analytics);
+  assert.equal(model.stats.currentStreak,364);
+  assert.equal(model.months.at(-1).partial,true);
+  assert.equal(model.months.at(-1).total,30);
+  assert.equal(model.weekly.at(-1).partial,true);
+  assert.equal(model.heat.flat().filter(Boolean).at(-1).count,0);
+});
+test('missing date cannot be silently counted as zero',()=>{
+  const d=makeDays(100);
+  d.splice(12,1);
+  assert.throws(()=>assertContinuous(d,d[0].date,d.at(-1).date),/Missing/);
 });

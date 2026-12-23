@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/terminal.yml'
       - 'scripts/generate-terminal.cjs'
+      - 'scripts/profile-calendar.cjs'
       - 'scripts/terminal.test.cjs'
 
 permissions:
@@ -41,9 +42,7 @@ jobs:
       - name: Test contribution calculations
         run: node --test scripts/terminal.test.cjs
 
-      - name: Generate terminal from GitHub contribution calendar
-        env:
-          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+      - name: Generate terminal from public GitHub profile calendar
         run: node scripts/generate-terminal.cjs
 
       - name: Commit updated terminal and audit data

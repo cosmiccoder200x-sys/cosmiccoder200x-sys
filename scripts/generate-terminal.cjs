@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const USER = 'cosmiccoder200x-sys';
 const CHART_DAYS = 90;
-const STREAK_DAYS = 730;
+const { fetchProfileCalendar, assertContinuous } = require('./profile-calendar.cjs');
 const ENGINE = path.resolve(__dirname, '../.terminal-engine/src');
 
 function longestRun(days) {
@@ -18,8 +18,18 @@ function longestRun(days) {
   return best;
 }
 
+function longestInterval(days) {
+  let best = 0, run = 0, start = null, end = null;
+  for (let i=0;i<days.length;i++) {
+    run = days[i].count > 0 ? run + 1 : 0;
+    if (run > best) { best = run; start = days[i-run+1].date; end = days[i].date; }
+  }
+  return { start, end };
+}
+
 function prepareTerminalData(days, today, analytics) {
   const { analyze, addDays } = analytics;
+  assertContinuous(days, days[0]?.date, today);
   const chartFrom = addDays(today, 1 - CHART_DAYS);
   const model = analyze(days, { from: chartFrom, today });
   const chartDays = days.filter((d) => d.date >= chartFrom && d.date <= today);
@@ -31,32 +41,29 @@ function prepareTerminalData(days, today, analytics) {
   // Override it with the full fetched history, without modifying the chart's 90-day metrics.
   model.stats.longestStreak = historicalLongest;
   // Never calculate a month-over-month comparison for a month that is still in progress.
-  model.months = model.months.map((m) => ({ ...m, pct: m.partial ? null : m.pct }));
+  model.months = model.months.map((m) => ({ ...m, partial: m.key === today.slice(0,7), pct: m.key === today.slice(0,7) ? null : m.pct }));
+  model.weekly = model.weekly.map((w) => ({ ...w, partial: addDays(w.start, 6) >= today }));
   return { model, chartDays, historicalLongest };
 }
 
 function clarifyLabels(svg) {
   return svg
     .replace('>LIVE</text>', '>AUTO</text>')
-    .replace('90 SESSIONS  SRC GITHUB GRAPHQL', '90 CALENDAR DAYS  SRC GITHUB GRAPHQL')
-    .replace('>LONGEST</text>', '>LONGEST 730D</text>')
+    .replace('90 SESSIONS  SRC GITHUB GRAPHQL', '90 CALENDAR DAYS  SRC GITHUB PROFILE')
+    .replace('>LONGEST</text>', '>LONGEST ALL</text>')
     .replace('>TOTAL</text>', '>TOTAL 90D</text>')
     .replace('>ACTIVE DAYS</text>', '>ACTIVE 90D</text>')
-    .replace('>MONTHLY CLOSE  6M</text>', '>MONTHLY ACTIVITY  6M</text>');
+    .replace('>MONTHLY CLOSE  6M</text>', '>MONTHLY ACTIVITY  6M</text>')
+    .replace('>DEVX 1D</tspan>', '>ACTIVITY 1D</tspan>')
+    .replaceAll('>SHARPE</text>', '>MEAN / SD</text>')
+    .replaceAll('SHARPE ', 'MEAN/SD ');
 }
 
 async function main() {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) throw new Error('Missing GITHUB_TOKEN for contribution GraphQL API');
-  const { fetchCalendar } = require(path.join(ENGINE, 'github.js'));
   const analytics = require(path.join(ENGINE, 'analytics.js'));
   const { render, DEFAULT_SHOW } = require(path.join(ENGINE, 'render.js'));
   const today = analytics.iso(new Date());
-  const historyFrom = analytics.addDays(today, 1 - STREAK_DAYS);
-  const { login, name, days } = await fetchCalendar({ login: USER, from: historyFrom, to: today, token });
-  if (days.length !== STREAK_DAYS) {
-    throw new Error('Incomplete historical contribution calendar: refusing to render');
-  }
+  const { login, name, days, historyFrom, yearly } = await fetchProfileCalendar(USER, today);
 
   const { model, chartDays, historicalLongest } = prepareTerminalData(days, today, analytics);
   const generatedAt = new Date().toISOString().slice(0, 16).replace('T', ' ') + 'Z';
@@ -65,7 +72,7 @@ async function main() {
   const display = { ...model, user: { login, name }, generatedAt };
   for (const [filename, theme] of [['terminal-dark.svg', 'tradingview'], ['terminal-light.svg', 'light']]) {
     const svg = clarifyLabels(render(display, { theme, show: new Set(DEFAULT_SHOW), animate: true }));
-    if (!svg.includes('LONGEST 730D') || !svg.includes(String(historicalLongest))) {
+    if (!svg.includes('LONGEST ALL') || !svg.includes(String(historicalLongest))) {
       throw new Error('Terminal render failed verification for ' + filename);
     }
     fs.writeFileSync(path.join(outputDir, filename), svg);
@@ -73,11 +80,17 @@ async function main() {
 
   const report = {
     generatedAt,
-    source: 'GitHub GraphQL contributionsCollection.contributionCalendar',
-    timezone: 'UTC',
+    source: 'GitHub public profile contribution calendar (daily tooltips)',
+    timezone: 'GitHub profile dates; UTC refresh cutoff',
     note: 'GitHub contributions are not stock prices; OHLC and DEVX are calculated visualizations of daily activity.',
-    dataVisibility: 'Counts reflect only activity visible to the supplied GitHub token and GitHub account visibility settings.',
-    longestStreak: { days: historicalLongest, period: { from: historyFrom, to: today }, definition: 'Consecutive UTC calendar days with at least one contribution' },
+    dataVisibility: 'Public profile aggregates only, including anonymized private activity when enabled. No token or private repository details are accessed.',
+    longestStreak: { days: historicalLongest, period: { from: historyFrom, to: today }, definition: 'Consecutive GitHub profile dates with at least one contribution', ...longestInterval(days) },
+    lifetimeTotal: days.reduce((a,d) => a+d.count, 0),
+    yearly,
+    history: days,
+    weekly: model.weekly,
+    heatmap: model.heat,
+    indicators: { stats: model.stats, devx: model.di, candles: model.candles, sma20: model.sma, bandUpper: model.bandU, bandLower: model.bandL },
     chart: {
       from: chartDays[0].date,
       to: chartDays[chartDays.length - 1].date,
@@ -111,4 +124,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { longestRun, prepareTerminalData, clarifyLabels };
+module.exports = { longestRun, longestInterval, prepareTerminalData, clarifyLabels };
