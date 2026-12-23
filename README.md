@@ -70,7 +70,7 @@ Explore my portfolio, selected projects, and repository traffic dashboard.
 </p>
 
 <p align="center">
-  <img width="95%" src="https://streak-stats.demolab.com?user=cosmiccoder200x-sys&theme=tokyonight&hide_border=true" />
+  <img width="95%" src="assets/streak.svg" />
 </p>
 
 
