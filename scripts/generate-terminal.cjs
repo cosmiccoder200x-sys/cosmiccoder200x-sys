@@ -83,7 +83,7 @@ async function main() {
     source: 'GitHub public profile contribution calendar (daily tooltips)',
     timezone: 'GitHub profile dates; UTC refresh cutoff',
     note: 'GitHub contributions are not stock prices; OHLC and DEVX are calculated visualizations of daily activity.',
-    dataVisibility: 'Public profile aggregates only, including anonymized private activity when enabled. No token or private repository details are accessed.',
+    dataVisibility: 'Public profile aggregates only, including anonymized private activity when enabled. No private repository details are accessed; the job token is used only for public account metadata.',
     longestStreak: { days: historicalLongest, period: { from: historyFrom, to: today }, definition: 'Consecutive GitHub profile dates with at least one contribution', ...longestInterval(days) },
     lifetimeTotal: days.reduce((a,d) => a+d.count, 0),
     yearly,

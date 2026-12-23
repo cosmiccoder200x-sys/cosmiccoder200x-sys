@@ -43,6 +43,8 @@ jobs:
         run: node --test scripts/terminal.test.cjs
 
       - name: Generate terminal from public GitHub profile calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/generate-terminal.cjs
 
       - name: Commit updated terminal and audit data

@@ -43,10 +43,13 @@ function parseCalendar(html, from, to) {
 }
 async function get(url, fetchImpl) {
   for(let attempt=0;attempt<3;attempt++) {
-    const r=await fetchImpl(url,{headers:{'User-Agent':'profile-contribution-calendar-audit','Accept-Language':'en-US,en;q=0.9'},redirect:'follow',signal:AbortSignal.timeout(30000)});
+    const headers={'User-Agent':'profile-contribution-calendar-audit','Accept-Language':'en-US,en;q=0.9'};
+    // The job-scoped token is used only for account creation metadata, never sent to github.com HTML endpoints.
+    if(new URL(url).origin==='https://api.github.com' && process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;
+    const r=await fetchImpl(url,{headers,redirect:'error',signal:AbortSignal.timeout(30000)});
     if(r.ok) return r;
     if(attempt<2 && (r.status===429 || r.status>=500)) { await new Promise(r=>setTimeout(r,1000*(attempt+1))); continue; }
-    throw new Error('Public GitHub calendar request failed: HTTP '+r.status);
+    throw new Error('Public GitHub calendar request failed: HTTP '+r.status+' at '+new URL(url).hostname);
   }
 }
 async function fetchProfileCalendar(login,today,fetchImpl=globalThis.fetch) {
