@@ -1,5 +1,6 @@
 'use strict';
 const DAY = 86400000;
+const PROFILE_TIMEZONE = 'Asia/Kolkata';
 const next = (date) => new Date(Date.parse(date+'T00:00:00Z')+DAY).toISOString().slice(0,10);
 const dateOK = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10) === s;
 
@@ -44,6 +45,8 @@ function parseCalendar(html, from, to) {
 async function get(url, fetchImpl) {
   for(let attempt=0;attempt<3;attempt++) {
     const headers={'User-Agent':'profile-contribution-calendar-audit','Accept-Language':'en-US,en;q=0.9'};
+    // Use the same non-authentication timezone preference as the profile owner.
+    if(new URL(url).origin==='https://github.com') headers.Cookie='tz='+encodeURIComponent(PROFILE_TIMEZONE);
     // The job-scoped token is used only for account creation metadata, never sent to github.com HTML endpoints.
     if(new URL(url).origin==='https://api.github.com' && process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN;
     const r=await fetchImpl(url,{headers,redirect:'error',signal:AbortSignal.timeout(30000)});
@@ -80,4 +83,4 @@ async function fetchProfileCalendar(login,today,fetchImpl=globalThis.fetch) {
   assertContinuous(days,historyFrom,today);
   return {login:user.login,name:user.name||user.login,historyFrom,days,yearly};
 }
-module.exports={assertContinuous,parseCalendar,fetchProfileCalendar};
+module.exports={assertContinuous,parseCalendar,fetchProfileCalendar,PROFILE_TIMEZONE};

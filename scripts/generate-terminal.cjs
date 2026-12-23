@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const USER = 'cosmiccoder200x-sys';
 const CHART_DAYS = 90;
-const { fetchProfileCalendar, assertContinuous } = require('./profile-calendar.cjs');
+const { fetchProfileCalendar, assertContinuous, PROFILE_TIMEZONE } = require('./profile-calendar.cjs');
 const ENGINE = path.resolve(__dirname, '../.terminal-engine/src');
 
 function longestRun(days) {
@@ -62,7 +62,7 @@ function clarifyLabels(svg) {
 async function main() {
   const analytics = require(path.join(ENGINE, 'analytics.js'));
   const { render, DEFAULT_SHOW } = require(path.join(ENGINE, 'render.js'));
-  const today = analytics.iso(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:PROFILE_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const { login, name, days, historyFrom, yearly } = await fetchProfileCalendar(USER, today);
 
   const { model, chartDays, historicalLongest } = prepareTerminalData(days, today, analytics);
@@ -80,8 +80,8 @@ async function main() {
 
   const report = {
     generatedAt,
-    source: 'GitHub public profile contribution calendar (daily tooltips)',
-    timezone: 'GitHub profile dates; UTC refresh cutoff',
+    source: 'GitHub public profile contribution calendar (daily tooltips; Asia/Kolkata preference)',
+    timezone: PROFILE_TIMEZONE,
     note: 'GitHub contributions are not stock prices; OHLC and DEVX are calculated visualizations of daily activity.',
     dataVisibility: 'Public profile aggregates only, including anonymized private activity when enabled. No private repository details are accessed; the job token is used only for public account metadata.',
     longestStreak: { days: historicalLongest, period: { from: historyFrom, to: today }, definition: 'Consecutive GitHub profile dates with at least one contribution', ...longestInterval(days) },
