@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25 13:44Z",
+  "generatedAt": "2026-12-25 22:53Z",
   "source": "GitHub public profile calendar with verified signed-in date reconciliation",
   "timezone": "GitHub profile dates; refresh cutoff Asia/Kolkata",
   "audit": {
@@ -54,13 +54,13 @@
     "days": 18,
     "period": {
       "from": "2025-01-01",
-      "to": "2026-12-25"
+      "to": "2026-12-26"
     },
     "definition": "Consecutive GitHub profile dates with at least one contribution",
     "start": "2026-11-22",
     "end": "2026-12-09"
   },
-  "lifetimeTotal": 1031,
+  "lifetimeTotal": 1047,
   "yearly": [
     {
       "year": 2025,
@@ -71,8 +71,8 @@
     {
       "year": 2026,
       "from": "2026-01-01",
-      "to": "2026-12-25",
-      "total": 1028
+      "to": "2026-12-26",
+      "total": 1044
     }
   ],
   "history": [
@@ -2970,7 +2970,11 @@
     },
     {
       "date": "2026-12-25",
-      "count": 0
+      "count": 7
+    },
+    {
+      "date": "2026-12-26",
+      "count": 9
     }
   ],
   "weekly": [
@@ -3031,7 +3035,7 @@
     },
     {
       "start": "2026-12-21",
-      "total": 66,
+      "total": 82,
       "partial": true
     }
   ],
@@ -3984,23 +3988,27 @@
       },
       {
         "date": "2026-12-25",
-        "count": 0,
-        "level": 0
+        "count": 7,
+        "level": 3
       },
-      null,
+      {
+        "date": "2026-12-26",
+        "count": 9,
+        "level": 3
+      },
       null
     ]
   ],
   "indicators": {
     "stats": {
-      "total": 808,
-      "avg": 8.977777777777778,
-      "activeDays": 52,
-      "activeRatio": 0.5777777777777777,
-      "sigma": 23.245538533843323,
-      "sharpe": 0.38621509089612943,
+      "total": 824,
+      "avg": 9.155555555555555,
+      "activeDays": 54,
+      "activeRatio": 0.6,
+      "sigma": 23.207235993739882,
+      "sharpe": 0.39451296819773163,
       "maxDD": 0.5863192182410424,
-      "currentStreak": 5,
+      "currentStreak": 7,
       "longestStreak": 18,
       "best": {
         "date": "2026-12-13",
@@ -4010,7 +4018,6 @@
     },
     "devx": {
       "series": [
-        299,
         307,
         297,
         246,
@@ -4099,27 +4106,18 @@
         638,
         656,
         670,
-        583
+        684,
+        694
       ],
-      "last": 583,
-      "prev": 670,
+      "last": 694,
+      "prev": 684,
       "hi": 811,
       "lo": 127,
-      "avg": 440.22222222222223,
-      "chg": -87,
-      "pct": -12.985074626865673
+      "avg": 445.73333333333335,
+      "chg": 10,
+      "pct": 1.461988304093567
     },
     "candles": [
-      {
-        "date": "2026-09-27",
-        "count": 0,
-        "o": 0.10550663847981953,
-        "c": 0.052753319239909766,
-        "h": 0.10550663847981953,
-        "l": 0,
-        "up": false,
-        "partial": false
-      },
       {
         "date": "2026-09-28",
         "count": 1,
@@ -5002,17 +5000,26 @@
       },
       {
         "date": "2026-12-25",
-        "count": 0,
+        "count": 7,
         "o": 12.600988952605128,
-        "c": 6.300494476302564,
+        "c": 9.800494476302564,
         "h": 12.600988952605128,
-        "l": 0,
+        "l": 7,
+        "up": false,
+        "partial": false
+      },
+      {
+        "date": "2026-12-26",
+        "count": 9,
+        "o": 9.800494476302564,
+        "c": 9.400247238151282,
+        "h": 9.800494476302564,
+        "l": 7,
         "up": false,
         "partial": true
       }
     ],
     "sma20": [
-      1.8905860994188752,
       1.4202930497094377,
       1.210146524854719,
       1.1050732624273594,
@@ -5101,10 +5108,10 @@
       15.948195584447081,
       15.94909779222354,
       15.69954889611177,
-      15.499774448055883
+      15.674774448055881,
+      15.862387224027945
     ],
     "bandUpper": [
-      6.935748207701954,
       4.885482802539515,
       4.276524683142336,
       4.133563283206525,
@@ -5193,7 +5200,8 @@
       56.21274984965834,
       56.213853209851585,
       55.982344144593064,
-      55.92715000688627
+      55.97143935489727,
+      56.005220611330046
     ],
     "bandLower": [
       0,
@@ -5289,22 +5297,18 @@
     ]
   },
   "chart": {
-    "from": "2026-09-27",
-    "to": "2026-12-25",
+    "from": "2026-09-28",
+    "to": "2026-12-26",
     "days": 90,
-    "totalContributions": 808,
-    "activeDays": 52,
-    "currentStreak": 5,
-    "averagePerDay": 8.98,
+    "totalContributions": 824,
+    "activeDays": 54,
+    "currentStreak": 7,
+    "averagePerDay": 9.16,
     "bestDay": {
       "date": "2026-12-13",
       "count": 178
     },
     "dailyCounts": [
-      {
-        "date": "2026-09-27",
-        "count": 0
-      },
       {
         "date": "2026-09-28",
         "count": 1
@@ -5659,7 +5663,11 @@
       },
       {
         "date": "2026-12-25",
-        "count": 0
+        "count": 7
+      },
+      {
+        "date": "2026-12-26",
+        "count": 9
       }
     ]
   },
@@ -5696,7 +5704,7 @@
     },
     {
       "month": "2026-12",
-      "contributions": 414,
+      "contributions": 430,
       "incomplete": true,
       "percentVsPreviousCompletedMonth": null
     }
