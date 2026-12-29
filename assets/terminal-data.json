@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29 07:04Z",
+  "generatedAt": "2026-12-29 19:57Z",
   "source": "GitHub public profile calendar with verified signed-in date reconciliation",
   "timezone": "GitHub profile dates; refresh cutoff Asia/Kolkata",
   "audit": {
@@ -54,13 +54,13 @@
     "days": 18,
     "period": {
       "from": "2025-01-01",
-      "to": "2026-12-29"
+      "to": "2026-12-30"
     },
     "definition": "Consecutive GitHub profile dates with at least one contribution",
     "start": "2026-11-22",
     "end": "2026-12-09"
   },
-  "lifetimeTotal": 1079,
+  "lifetimeTotal": 1080,
   "yearly": [
     {
       "year": 2025,
@@ -71,8 +71,8 @@
     {
       "year": 2026,
       "from": "2026-01-01",
-      "to": "2026-12-29",
-      "total": 1076
+      "to": "2026-12-30",
+      "total": 1077
     }
   ],
   "history": [
@@ -2986,6 +2986,10 @@
     },
     {
       "date": "2026-12-29",
+      "count": 1
+    },
+    {
+      "date": "2026-12-30",
       "count": 0
     }
   ],
@@ -3047,7 +3051,7 @@
     },
     {
       "start": "2026-12-28",
-      "total": 1,
+      "total": 2,
       "partial": true
     }
   ],
@@ -3172,7 +3176,7 @@
       {
         "date": "2026-07-28",
         "count": 4,
-        "level": 2
+        "level": 3
       },
       {
         "date": "2026-07-29",
@@ -3604,7 +3608,7 @@
       {
         "date": "2026-10-18",
         "count": 4,
-        "level": 2
+        "level": 3
       }
     ],
     [
@@ -3668,7 +3672,7 @@
       {
         "date": "2026-10-30",
         "count": 4,
-        "level": 2
+        "level": 3
       },
       {
         "date": "2026-10-31",
@@ -3700,7 +3704,7 @@
       {
         "date": "2026-11-05",
         "count": 4,
-        "level": 2
+        "level": 3
       },
       {
         "date": "2026-11-06",
@@ -3801,7 +3805,7 @@
       {
         "date": "2026-11-24",
         "count": 4,
-        "level": 2
+        "level": 3
       },
       {
         "date": "2026-11-25",
@@ -3985,10 +3989,14 @@
       },
       {
         "date": "2026-12-29",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-12-30",
         "count": 0,
         "level": 0
       },
-      null,
       null,
       null,
       null,
@@ -3997,14 +4005,14 @@
   ],
   "indicators": {
     "stats": {
-      "total": 854,
-      "avg": 9.488888888888889,
-      "activeDays": 54,
-      "activeRatio": 0.6,
-      "sigma": 23.382920853783883,
-      "sharpe": 0.40580425979389023,
+      "total": 855,
+      "avg": 9.5,
+      "activeDays": 55,
+      "activeRatio": 0.6111111111111112,
+      "sigma": 23.378646477311538,
+      "sharpe": 0.40635372151332805,
       "maxDD": 0.5431654676258992,
-      "currentStreak": 9,
+      "currentStreak": 10,
       "longestStreak": 18,
       "best": {
         "date": "2026-12-13",
@@ -4014,7 +4022,6 @@
     },
     "devx": {
       "series": [
-        246,
         246,
         278,
         237,
@@ -4103,27 +4110,18 @@
         702,
         715,
         729,
-        575
+        731,
+        560
       ],
-      "last": 575,
-      "prev": 729,
+      "last": 560,
+      "prev": 731,
       "hi": 811,
       "lo": 127,
-      "avg": 458.81111111111113,
-      "chg": -154,
-      "pct": -21.124828532235938
+      "avg": 464.03333333333336,
+      "chg": -171,
+      "pct": -23.392612859097127
     },
     "candles": [
-      {
-        "date": "2026-10-01",
-        "count": 0,
-        "o": 0.3815941649049887,
-        "c": 0.19079708245249435,
-        "h": 0.3815941649049887,
-        "l": 0,
-        "up": false,
-        "partial": false
-      },
       {
         "date": "2026-10-02",
         "count": 0,
@@ -5006,17 +5004,26 @@
       },
       {
         "date": "2026-12-29",
-        "count": 0,
+        "count": 1,
         "o": 7.10006180953782,
-        "c": 3.55003090476891,
+        "c": 4.05003090476891,
         "h": 7.10006180953782,
+        "l": 1,
+        "up": false,
+        "partial": false
+      },
+      {
+        "date": "2026-12-30",
+        "count": 0,
+        "o": 4.05003090476891,
+        "c": 2.025015452384455,
+        "h": 4.05003090476891,
         "l": 0,
         "up": false,
         "partial": true
       }
     ],
     "sma20": [
-      1.05253663121368,
       1.0262683156068397,
       1.03813415780342,
       1.04406707890171,
@@ -5105,10 +5112,10 @@
       16.562387224027944,
       16.73119361201397,
       16.66559680600698,
-      16.58279840300349
+      16.607798403003493,
+      16.57889920150175
     ],
     "bandUpper": [
-      4.106086619325486,
       4.103173371553421,
       4.105720941488318,
       4.10525253471088,
@@ -5197,7 +5204,8 @@
       56.71832188429686,
       56.800694304266486,
       56.79361208911965,
-      56.81175968098388
+      56.80494098808782,
+      56.817084604250525
     ],
     "bandLower": [
       0,
@@ -5293,22 +5301,18 @@
     ]
   },
   "chart": {
-    "from": "2026-10-01",
-    "to": "2026-12-29",
+    "from": "2026-10-02",
+    "to": "2026-12-30",
     "days": 90,
-    "totalContributions": 854,
-    "activeDays": 54,
-    "currentStreak": 9,
-    "averagePerDay": 9.49,
+    "totalContributions": 855,
+    "activeDays": 55,
+    "currentStreak": 10,
+    "averagePerDay": 9.5,
     "bestDay": {
       "date": "2026-12-13",
       "count": 178
     },
     "dailyCounts": [
-      {
-        "date": "2026-10-01",
-        "count": 0
-      },
       {
         "date": "2026-10-02",
         "count": 0
@@ -5663,6 +5667,10 @@
       },
       {
         "date": "2026-12-29",
+        "count": 1
+      },
+      {
+        "date": "2026-12-30",
         "count": 0
       }
     ]
@@ -5700,7 +5708,7 @@
     },
     {
       "month": "2026-12",
-      "contributions": 462,
+      "contributions": 463,
       "incomplete": true,
       "percentVsPreviousCompletedMonth": null
     }
